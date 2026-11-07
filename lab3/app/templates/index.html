@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Postgres Replication Demo</title>
+    <style>
+        body { font-family: monospace; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .card { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 4px; }
+        button { padding: 10px 15px; font-weight: bold; cursor: pointer; margin-right: 10px; }
+        .danger { background-color: #ffdddd; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h2>Демонстрация репликации PostgreSQL</h2>
+    
+    <div class="card">
+        <h3>Управление (Запись -> Primary)</h3>
+        <form action="/create" method="post" style="display:inline;">
+            <button type="submit">Создать 1 запись</button>
+        </form>
+        <form action="/load" method="post" style="display:inline;">
+            <button type="submit" class="danger">Налить нагрузку (2000 записей)</button>
+        </form>
+        <a href="/"><button type="button">Обновить список (F5)</button></a>
+    </div>
+
+    <div class="card">
+        <h3>Данные (Чтение -> Реплика)</h3>
+        <p><b>Всего записей на реплике:</b> {{ total_count }}</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Содержимое</th>
+                    <th>Время создания (Primary)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

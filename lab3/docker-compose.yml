@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  pg-primary:
+    image: postgres:16-alpine
+    container_name: pg-primary
+    environment:
+      POSTGRES_DB: ${DB_PRIMARY}
+      POSTGRES_USER: ${DB_PRIMARY_USER}
+      POSTGRES_PASSWORD: ${DB_PRIMARY_PASSWORD}
+      REPLICATOR_PASSWORD: ${REPLICATOR_PASSWORD}
+    volumes:
+      - ./init-primary:/docker-entrypoint-initdb.d
+      - pg-primary-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    command: |
+      postgres 
+      -c wal_level=replica 
+      -c max_wal_senders=10 
+      -c max_replication_slots=10 
+      -c hot_standby=on
+
+  pg-replica:
+    image: postgres:16-alpine
+    container_name: pg-replica
+    depends_on:
+      - pg-primary
+    environment:
+      PGPASSWORD: ${REPLICATOR_PASSWORD}
+      POSTGRES_PASSWORD: ${DB_PRIMARY_PASSWORD}
+    volumes:
+      - pg-replica-data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    # Скрипт старта: ждем primary, очищаем каталог, снимаем pg_basebackup и запускаем postgres
+    entrypoint: |
+      bash -c '
+      until pg_isready -h pg-primary -p 5432; do
+        echo "Waiting for primary to be ready..."
+        sleep 2
+      done
+
+      if [ ! -s "$$PGDATA/PG_VERSION" ]; then
+        echo "Initializing standby from primary..."
+        rm -rf "$$PGDATA"/*
+        pg_basebackup -h pg-primary -D "$$PGDATA" -U replicator -v -P -R -X stream
+      fi
+
+      exec docker-entrypoint.sh postgres -c hot_standby=on
+      '
+  web-app:
+    build: ./app
+    container_name: web-app
+    depends_on:
+      - pg-primary
+      - pg-replica
+    environment:
+      PRIMARY_HOST: pg-primary
+      REPLICA_HOST: pg-replica
+      DB_NAME: ${DB_PRIMARY}
+      DB_USER: ${DB_PRIMARY_USER}
+      DB_PASSWORD: ${DB_PRIMARY_PASSWORD}
+    ports:
+      - "8000:8000"
+
+  pg-exporter:
+    image: prometheuscommunity/postgres-exporter:latest
+    container_name: pg-exporter
+    environment:
+      # Подключаемся пользователем базы к активному узлу
+      DATA_SOURCE_NAME: "postgresql://${DB_PRIMARY_USER}:${DB_PRIMARY_PASSWORD}@pg-primary:5432/${DB_PRIMARY}?sslmode=disable"
+    ports:
+      - "9187:9187"
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+volumes:
+  pg-primary-data:
+  pg-replica-data:
