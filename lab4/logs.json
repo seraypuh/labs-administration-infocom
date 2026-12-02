@@ -1,0 +1,25 @@
+{"timestamp":"2026-11-30T14:01:05Z","level":"INFO","service":"auth-api","message":"User login succeeded for account 4821","trace_id":"tr-9001a"}
+{"timestamp":"2026-11-30T14:01:18Z","level":"INFO","service":"orders-api","message":"Order draft created with 2 items","trace_id":"tr-9001a"}
+{"timestamp":"2026-11-30T14:02:02Z","level":"WARN","service":"billing","message":"Payment gateway response time exceeded 1500ms","trace_id":"tr-9002b"}
+{"timestamp":"2026-11-30T14:02:44Z","level":"ERROR","service":"billing","message":"Connection timeout while contacting Stripe upstream","trace_id":"tr-9002b"}
+{"timestamp":"2026-11-30T14:03:10Z","level":"INFO","service":"worker","message":"Background queue batch processed: 120 jobs","trace_id":"tr-9003c"}
+{"timestamp":"2026-11-30T14:04:00Z","level":"INFO","service":"auth-api","message":"Refresh token rotated for session 7710","trace_id":"tr-9004d"}
+{"timestamp":"2026-11-30T14:04:35Z","level":"WARN","service":"worker","message":"Redis cache miss rate reached 38 percent","trace_id":"tr-9005e"}
+{"timestamp":"2026-11-30T14:05:12Z","level":"ERROR","service":"orders-api","message":"Database deadlock detected on table order_items","trace_id":"tr-9006f"}
+{"timestamp":"2026-11-30T14:05:50Z","level":"INFO","service":"billing","message":"Invoice INV-2026-884 marked as paid","trace_id":"tr-9007g"}
+{"timestamp":"2026-11-30T14:06:21Z","level":"WARN","service":"auth-api","message":"Rate limit threshold approaching for client IP 10.24.0.19","trace_id":"tr-9008h"}
+{"timestamp":"2026-11-30T14:07:03Z","level":"ERROR","service":"auth-api","message":"Invalid JWT signature on incoming bearer token","trace_id":"tr-9008h"}
+{"timestamp":"2026-11-30T14:07:49Z","level":"INFO","service":"worker","message":"Email notification dispatched to user 1094","trace_id":"tr-9009i"}
+{"timestamp":"2026-11-30T14:08:15Z","level":"INFO","service":"orders-api","message":"Shipment tracking number assigned: TRK-55412","trace_id":"tr-9010j"}
+{"timestamp":"2026-11-30T14:09:01Z","level":"ERROR","service":"worker","message":"Out of memory error while parsing large CSV export","trace_id":"tr-9011k"}
+{"timestamp":"2026-11-30T14:09:30Z","level":"INFO","service":"auth-api","message":"User logout completed for account 4821","trace_id":"tr-9012l"}
+{"timestamp":"2026-11-30T14:10:11Z","level":"WARN","service":"billing","message":"Retry attempt 2 of 3 scheduled for charge 3319","trace_id":"tr-9013m"}
+{"timestamp":"2026-11-30T14:10:54Z","level":"ERROR","service":"billing","message":"Insufficient funds declined transaction 3319","trace_id":"tr-9013m"}
+{"timestamp":"2026-11-30T14:11:27Z","level":"INFO","service":"orders-api","message":"Promo code WINTER2026 applied to cart","trace_id":"tr-9014n"}
+{"timestamp":"2026-11-30T14:12:04Z","level":"INFO","service":"worker","message":"Nightly cleanup finished: 0 orphaned temp files","trace_id":"tr-9015o"}
+{"timestamp":"2026-11-30T14:12:40Z","level":"WARN","service":"orders-api","message":"Inventory stock low for SKU-9921 (2 units left)","trace_id":"tr-9016p"}
+{"timestamp":"2026-11-30T14:13:19Z","level":"ERROR","service":"orders-api","message":"Failed to reserve stock for SKU-9921 due to concurrent update","trace_id":"tr-9016p"}
+{"timestamp":"2026-11-30T14:14:02Z","level":"INFO","service":"auth-api","message":"Password reset email sent to account 3019","trace_id":"tr-9017q"}
+{"timestamp":"2026-11-30T14:14:48Z","level":"INFO","service":"billing","message":"Currency exchange rate synced from ECB feed","trace_id":"tr-9018r"}
+{"timestamp":"2026-11-30T14:15:15Z","level":"WARN","service":"worker","message":"Slow consumer lag detected on partition 1: 420 messages","trace_id":"tr-9019s"}
+{"timestamp":"2026-11-30T14:15:59Z","level":"ERROR","service":"worker","message":"Unhandled exception while encoding PDF report","trace_id":"tr-9020t"}
